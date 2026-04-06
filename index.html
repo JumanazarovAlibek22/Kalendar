@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kalendar App | Tadbirlar Ilovasi</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <h1><i class="fas fa-calendar-alt"></i> Kalendar App</h1>
+        <p>Tadbirlaringizni rejalashtiring va boshqaring</p>
+    </div>
+
+    <div class="main-grid">
+        <!-- Kalendar -->
+        <div class="calendar-section">
+            <div class="calendar-header">
+                <div class="month-year" id="monthYearDisplay">May 2025</div>
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="prevMonthBtn"><i class="fas fa-chevron-left"></i> Oldingi</button>
+                    <button class="nav-btn" id="nextMonthBtn">Keyingi <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="weekdays">
+                <span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sh</span><span>Ya</span>
+            </div>
+            <div class="calendar-days" id="calendarDays"></div>
+        </div>
+
+        <!-- Tadbirlar paneli -->
+        <div class="events-panel">
+            <h2><i class="fas fa-list-check"></i> Tadbirlar</h2>
+            <div class="selected-date-info" id="selectedDateInfo">
+                <i class="far fa-calendar"></i> <span id="selectedDateText">Hech qanday kun tanlanmagan</span>
+            </div>
+            <div class="add-event-form">
+                <input type="text" id="eventTitle" placeholder="Tadbir nomi (masalan: Uchrashuv)">
+                <textarea id="eventDesc" rows="2" placeholder="Tavsif (ixtiyoriy)"></textarea>
+                <div class="color-group" id="eventColorGroup">
+                    <div class="color-opt" data-color="#f59e0b" style="background:#f59e0b"></div>
+                    <div class="color-opt" data-color="#ec4899" style="background:#ec4899"></div>
+                    <div class="color-opt" data-color="#3b82f6" style="background:#3b82f6"></div>
+                    <div class="color-opt" data-color="#10b981" style="background:#10b981"></div>
+                    <div class="color-opt" data-color="#8b5cf6" style="background:#8b5cf6"></div>
+                    <div class="color-opt" data-color="#ef4444" style="background:#ef4444"></div>
+                </div>
+                <button class="btn-add" id="addEventBtn"><i class="fas fa-plus"></i> Tadbir qo'shish</button>
+            </div>
+            <div class="events-list" id="eventsList">
+                <div class="no-events">Kun tanlang va tadbir qo'shing</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tahrirlash modali -->
+<div id="editEventModal" class="modal">
+    <div class="modal-content">
+        <h3><i class="fas fa-pen"></i> Tadbirni tahrirlash</h3>
+        <input type="text" id="editEventTitle" placeholder="Nomi">
+        <textarea id="editEventDesc" rows="3" placeholder="Tavsif"></textarea>
+        <div class="modal-buttons">
+            <button id="cancelEditBtn" style="background:#334155;">Bekor qilish</button>
+            <button id="confirmEditBtn" style="background:#f59e0b;">Saqlash</button>
+        </div>
+    </div>
+</div>
+
+<div id="toastMsg" class="toast">✨ Amal bajarildi</div>
+<script src="script.js"></script>
+</body>
+</html>
